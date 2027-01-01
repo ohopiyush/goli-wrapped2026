@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>2026 Wrapped ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #0a0a0f;
+      --text-main: #ffffff;
+      --text-muted: rgba(255, 255, 255, 0.82);
+      --transition-speed: 0.45s;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background-color: var(--bg-dark);
+      font-family: 'Inter', sans-serif;
+      color: var(--text-main);
+    }
+
+    /* App Container (centered phone frame on desktop, full screen on mobile) */
+    .app-wrapper {
+      position: relative;
+      width: 100%;
+      height: 100dvh;
+      max-width: 460px;
+      margin: 0 auto;
+      overflow: hidden;
+      background: #111;
+      box-shadow: 0 0 60px rgba(0, 0, 0, 0.8);
+    }
+
+    /* Top Story Progress Bars */
+    .progress-bar-container {
+      position: absolute;
+      top: 14px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      gap: 6px;
+      z-index: 30;
+    }
+
+    .progress-segment {
+      flex: 1;
+      height: 3.5px;
+      background: rgba(255, 255, 255, 0.25);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #fff;
+      border-radius: 99px;
+      transition: width 0.35s ease;
+    }
+
+    .progress-segment.completed .progress-fill,
+    .progress-segment.active .progress-fill {
+      width: 100%;
+    }
+
+    /* Floating Music Toggle */
+    .music-toggle {
+      position: absolute;
+      top: 28px;
+      right: 16px;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 99px;
+      padding: 6px 12px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    .music-toggle:active {
+      transform: scale(0.95);
+    }
+
+    /* Slide Track */
+    .slides-track {
+      display: flex;
+      height: 100%;
+      width: 100%;
+      transition: transform var(--transition-speed) cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .slide {
+      min-width: 100%;
+      height: 100%;
+      padding: 48px 24px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Individual Slide Gradients */
+    .slide-1 { background: linear-gradient(145deg, #1b0b3b 0%, #5b189a 55%, #ff2e88 100%); }
+    .slide-2 { background: linear-gradient(145deg, #0b2419 0%, #0f9b6e 55%, #a8e063 100%); }
+    .slide-3 { background: linear-gradient(145deg, #3b0d0c 0%, #b8292f 55%, #ff8c42 100%); }
+    .slide-4 { background: linear-gradient(145deg, #1a1a2e 0%, #16213e 50%, #e94560 100%); }
+    .slide-5 { background: linear-gradient(145deg, #0f0c29 0%, #302b63 50%, #24243e 100%); }
+
+    /* Decorative floating blobs */
+    .blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.35;
+      z-index: 0;
+      animation: float 8s ease-in-out infinite alternate;
+    }
+    @keyframes float {
+      from { transform: translate(0, 0) scale(1); }
+      to { transform: translate(20px, -25px) scale(1.1); }
+    }
+
+    .slide-content {
+      position: relative;
+      z-index: 15;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s ease 0.15s;
+    }
+
+    .slide.active .slide-content {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Typography */
+    .eyebrow {
+      font-family: 'Space Grotesk', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.78rem;
+      background: rgba(255, 255, 255, 0.16);
+      padding: 6px 14px;
+      border-radius: 99px;
+      backdrop-filter: blur(8px);
+    }
+
+    h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.6rem;
+      line-height: 1.08;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2rem;
+      line-height: 1.15;
+    }
+
+    p {
+      font-size: 1.02rem;
+      line-height: 1.5;
+      color: var(--text-muted);
+      max-width: 340px;
+    }
+
+    /* Joke List */
+    .joke-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      text-align: left;
+    }
+
+    .joke-item {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 14px 16px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .joke-rank {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #ffea00;
+      min-width: 24px;
+    }
+
+    .joke-text strong {
+      display: block;
+      font-size: 0.98rem;
+    }
+
+    .joke-text span {
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* 39-Photo Polaroid Gallery (No Cropping) */
+    .gallery-polaroid {
+      background: #fff;
+      color: #111;
+      padding: 10px 10px 16px;
+      border-radius: 14px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+      width: 92%;
+      max-width: 340px;
+    }
+
+    .photo-frame {
+      width: 100%;
+      height: 310px;
+      background: #141418;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .photo-frame img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .gallery-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding: 0 4px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    #galleryCounter {
+      color: #666;
+      font-weight: 500;
+    }
+
+    .gallery-controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .g-btn {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 8px 16px;
+      border-radius: 99px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+
+    .g-btn:active {
+      transform: scale(0.95);
+    }
+
+    /* Countdown */
+    .countdown-box {
+      display: flex;
+      gap: 10px;
+      margin: 6px 0;
+    }
+
+    .cd-unit {
+      background: rgba(255, 255, 255, 0.14);
+      padding: 12px 14px;
+      border-radius: 14px;
+      min-width: 68px;
+      backdrop-filter: blur(8px);
+    }
+
+    .cd-unit span {
+      display: block;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .cd-unit small {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      opacity: 0.8;
+    }
+
+    /* Buttons */
+    .btn {
+      background: #ffffff;
+      color: #0a0a0f;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 99px;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      transition: transform 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.95);
+    }
+
+    .tap-hint {
+      position: absolute;
+      bottom: 20px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.6);
+      z-index: 20;
+      pointer-events: none;
+    }
+
+    /* Invisible tap zones for story navigation */
+    .nav-zone {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 24%;
+      z-index: 12;
+      cursor: pointer;
+    }
+    .nav-prev { left: 0; }
+    .nav-next { right: 0; }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 25;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-wrapper" id="app">
+    <!-- Top Progress Bars -->
+    <div class="progress-bar-container" id="progressBar"></div>
+
+    <!-- Background Song (put song.mp3 in the same folder) -->
+    <audio id="bgMusic" loop preload="auto">
+      <source src="song.mp3" type="audio/mpeg" />
+    </audio>
+    <button type="button" class="music-toggle" id="musicBtn" onclick="toggleMusic()">🔇 Music</button>
+
+    <!-- Confetti Layer -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Left/Right Tap Navigation Zones -->
+    <div class="nav-zone nav-prev" id="tapPrev" aria-label="Previous slide"></div>
+    <div class="nav-zone nav-next" id="tapNext" aria-label="Next slide"></div>
+
+    <!-- Slides -->
+    <div class="slides-track" id="slidesTrack">
+
+      <!-- SLIDE 1: Intro -->
+      <section class="slide slide-1 active">
+        <div class="blob" style="width:220px;height:220px;background:#ff2e88;top:-40px;right:-40px;"></div>
+        <div class="blob" style="width:180px;height:180px;background:#5b189a;bottom:-30px;left:-30px;"></div>
+        <div class="slide-content">
+          <!-- EDIT HERE: Friend's Name -->
+          <span class="eyebrow">For [Friend's Name]</span>
+          <h1>2026<br>Wrapped ✨</h1>
+          <p>Another year of chaos, random rants, and somehow surviving everything. Let's look back before 2027 kicks in.</p>
+          <button type="button" class="btn" onclick="nextSlide()">Start the Recap →</button>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: Top Inside Jokes -->
+      <section class="slide slide-2">
+        <div class="blob" style="width:200px;height:200px;background:#a8e063;bottom:10%;right:-50px;"></div>
+        <div class="slide-content">
+          <span class="eyebrow">Most Replayed</span>
+          <h2>Top Inside Jokes</h2>
+          <!-- EDIT HERE: Replace with your real inside jokes -->
+          <div class="joke-list">
+            <div class="joke-item">
+              <span class="joke-rank">1</span>
+              <div class="joke-text">
+                <strong>"Placeholder Quote #1"</strong>
+                <span>Still makes me laugh every single time.</span>
+              </div>
+            </div>
+            <div class="joke-item">
+              <span class="joke-rank">2</span>
+              <div class="joke-text">
+                <strong>"Placeholder Quote #2"</strong>
+                <span>Played in my head at least 500 times.</span>
+              </div>
+            </div>
+            <div class="joke-item">
+              <span class="joke-rank">3</span>
+              <div class="joke-text">
+                <strong>"Placeholder Quote #3"</strong>
+                <span>No context needed. You already know.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: 39-Photo Polaroid Gallery (No Cropping) -->
+      <section class="slide slide-3">
+        <div class="slide-content">
+          <span class="eyebrow">Core Memories</span>
+          <h2>Best Moments of '26</h2>
+          <div class="gallery-polaroid">
+            <div class="photo-frame">
+              <img id="galleryImg" src="" alt="2026 Memory" />
+            </div>
+            <div class="gallery-meta">
+              <span id="galleryCaption">Memory #1 📸</span>
+              <span id="galleryCounter">1 / 39</span>
+            </div>
+          </div>
+          <div class="gallery-controls">
+            <button type="button" class="g-btn" onclick="changePhoto(-1)">‹ Prev</button>
+            <button type="button" class="g-btn" id="autoPlayBtn" onclick="toggleAutoPlay()">Pause</button>
+            <button type="button" class="g-btn" onclick="changePhoto(1)">Next ›</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: Live Countdown -->
+      <section class="slide slide-4">
+        <div class="slide-content">
+          <span class="eyebrow">Next Chapter</span>
+          <h2>2027 Loading...</h2>
+          <div class="countdown-box" id="countdown">
+            <div class="cd-unit"><span id="cd-h">00</span><small>Hrs</small></div>
+            <div class="cd-unit"><span id="cd-m">00</span><small>Min</small></div>
+            <div class="cd-unit"><span id="cd-s">00</span><small>Sec</small></div>
+          </div>
+          <p id="cd-status">Counting down to midnight!</p>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: Finale + Confetti -->
+      <section class="slide slide-5">
+        <div class="blob" style="width:260px;height:260px;background:#ff2e88;top:-40px;left:-40px;"></div>
+        <div class="slide-content">
+          <span class="eyebrow">Happy New Year 2027</span>
+          <h1>Here's to<br>More Chaos! 🎉</h1>
+          <!-- EDIT HERE: Your personal New Year message -->
+          <p>
+            Thanks for making 2026 actually fun to get through. Wishing you the best grades, zero stress, and way more good memories in 2027.
+          </p>
+          <button type="button" class="btn" onclick="launchConfetti()">Pop Confetti 🎊</button>
+        </div>
+      </section>
+
+    </div>
+
+    <div class="tap-hint" id="tapHint">Swipe or tap edges to navigate</div>
+  </div>
+
+  <script>
+    const track = document.getElementById('slidesTrack');
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    const progressBar = document.getElementById('progressBar');
+    const tapHint = document.getElementById('tapHint');
+    const bgMusic = document.getElementById('bgMusic');
+    const musicBtn = document.getElementById('musicBtn');
+    let currentIndex = 0;
+    let confettiTriggered = false;
+    let musicStarted = false;
+
+    // Build top progress segments
+    slides.forEach((_, i) => {
+      const seg = document.createElement('div');
+      seg.className = 'progress-segment' + (i === 0 ? ' active' : '');
+      seg.innerHTML = '<div class="progress-fill"></div>';
+      progressBar.appendChild(seg);
+    });
+    const segments = Array.from(progressBar.children);
+
+    function toggleMusic() {
+      if (bgMusic.paused) {
+        bgMusic.play().then(() => {
+          musicStarted = true;
+          musicBtn.textContent = '🔊 Music';
+        }).catch(() => {});
+      } else {
+        bgMusic.pause();
+        musicBtn.textContent = '🔇 Music';
+      }
+    }
+
+    function tryStartMusic() {
+      if (!musicStarted) {
+        bgMusic.play().then(() => {
+          musicStarted = true;
+          musicBtn.textContent = '🔊 Music';
+        }).catch(() => {});
+      }
+    }
+
+    function updateSlide() {
+      track.style.transform = `translateX(-${currentIndex * 100}%)`;
+      slides.forEach((s, i) => s.classList.toggle('active', i === currentIndex));
+      segments.forEach((seg, i) => {
+        seg.classList.toggle('completed', i < currentIndex);
+        seg.classList.toggle('active', i === currentIndex);
+      });
+      tapHint.style.opacity = currentIndex === slides.length - 1 ? '0' : '1';
+
+      if (currentIndex === slides.length - 1 && !confettiTriggered) {
+        confettiTriggered = true;
+        setTimeout(launchConfetti, 300);
+      }
+    }
+
+    function nextSlide() {
+      tryStartMusic();
+      if (currentIndex < slides.length - 1) {
+        currentIndex++;
+        updateSlide();
+      }
+    }
+
+    function prevSlide() {
+      if (currentIndex > 0) {
+        currentIndex--;
+        updateSlide();
+      }
+    }
+
+    // Tap Zones
+    document.getElementById('tapNext').addEventListener('click', nextSlide);
+    document.getElementById('tapPrev').addEventListener('click', prevSlide);
+
+    // Keyboard Support
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+      if (e.key === 'ArrowLeft') prevSlide();
+    });
+
+    // Touch Swipe Support
+    let touchStartX = 0;
+    const app = document.getElementById('app');
+    app.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    app.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (diff < -45) nextSlide();
+      if (diff > 45) prevSlide();
+    }, { passive: true });
+
+    // 39 Local Photos (photos/1.jpg to photos/39.jpg)
+    const photos = Array.from({ length: 39 }, (_, i) => `photos/${i + 1}.jpg`);
+
+    let photoIdx = 0;
+    let autoPlayTimer = null;
+    let isAutoPlaying = true;
+
+    function renderPhoto() {
+      const img = document.getElementById('galleryImg');
+      const cap = document.getElementById('galleryCaption');
+      const cnt = document.getElementById('galleryCounter');
+      if (!img) return;
+      img.src = photos[photoIdx];
+      cap.textContent = `Memory #${photoIdx + 1} 📸`;
+      cnt.textContent = `${photoIdx + 1} / ${photos.length}`;
+    }
+
+    function changePhoto(step) {
+      photoIdx = (photoIdx + step + photos.length) % photos.length;
+      renderPhoto();
+    }
+
+    function toggleAutoPlay() {
+      const btn = document.getElementById('autoPlayBtn');
+      if (isAutoPlaying) {
+        clearInterval(autoPlayTimer);
+        autoPlayTimer = null;
+        isAutoPlaying = false;
+        btn.textContent = 'Play';
+      } else {
+        autoPlayTimer = setInterval(() => changePhoto(1), 3500);
+        isAutoPlaying = true;
+        btn.textContent = 'Pause';
+      }
+    }
+
+    renderPhoto();
+    autoPlayTimer = setInterval(() => changePhoto(1), 3500);
+
+    // Countdown to Jan 1, 2027 00:00:00
+    const targetDate = new Date('2027-01-01T00:00:00').getTime();
+    function updateCountdown() {
+      const now = Date.now();
+      const gap = targetDate - now;
+      if (gap <= 0) {
+        document.getElementById('cd-h').textContent = '00';
+        document.getElementById('cd-m').textContent = '00';
+        document.getElementById('cd-s').textContent = '00';
+        document.getElementById('cd-status').textContent = "It's officially 2027! 🎉";
+        return;
+      }
+      const h = Math.floor(gap / (1000 * 60 * 60));
+      const m = Math.floor((gap % (1000 * 60 * 60)) / (1000 * 60));
+      const s = Math.floor((gap % (1000 * 60)) / 1000);
+      document.getElementById('cd-h').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-m').textContent = String(m).padStart(2, '0');
+      document.getElementById('cd-s').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // Lightweight Canvas Confetti
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animId = null;
+
+    function resizeCanvas() {
+      canvas.width = app.clientWidth;
+      canvas.height = app.clientHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function launchConfetti() {
+      const colors = ['#ff2e88', '#ffea00', '#00f5d4', '#47b5ff', '#ffffff', '#ff8c42'];
+      for (let i = 0; i < 110; i++) {
+        particles.push({
+          x: canvas.width / 2,
+          y: canvas.height * 0.45,
+          vx: (Math.random() - 0.5) * 14,
+          vy: (Math.random() - 0.85) * 15,
+          size: Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          rotSpeed: (Math.random() - 0.5) * 10,
+          life: 1
+        });
+      }
+      if (!animId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.28; // gravity
+        p.rotation += p.rotSpeed;
+        p.life -= 0.008;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate((p.rotation * Math.PI) / 180);
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+        ctx.restore();
+
+        if (p.life <= 0 || p.y > canvas.height + 20) {
+          particles.splice(idx, 1);
+        }
+      });
+
+      if (particles.length > 0) {
+        animId = requestAnimationFrame(animateConfetti);
+      } else {
+        animId = null;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+  </script>
+</body>
+</html>
